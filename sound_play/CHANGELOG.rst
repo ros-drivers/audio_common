@@ -2,6 +2,46 @@
 Changelog for package sound_play
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request `#291 <https://github.com/ros-drivers/audio_common/issues/291>`_ from iory/sound-play-preempt
+  [sound_play] Preempt the playing goal instead of finishing it under an aborted handle
+* Merge pull request `#290 <https://github.com/ros-drivers/audio_common/issues/290>`_ from iory/fix-sound-play-idle-deadlock
+  [sound_play] Fix deadlock in the idle timer after an action goal
+* [sound_play] Preempt the playing goal instead of finishing it under an aborted handle
+  handle_accepted_cb aborts the active goal when a new one arrives, but
+  execute_cb kept playing the old sound to its end and then called succeed()
+  on the aborted handle, so rcl_action raised "invalid transition from state
+  ABORTED with event SUCCEED" (and ABORT from the except branch). The new
+  goal meanwhile waited on the mutex for the old sound to finish.
+  execute_cb now stops the sound as soon as its goal is no longer active,
+  skips goals aborted while they waited for the mutex, and only sets a
+  terminal state on a goal that is still active.
+* [sound_play] Fix deadlock in the idle timer after an action goal
+  spin_once() held self.mutex around idle_loop(), and idle_loop() calls
+  cleanup(), which takes the same mutex again. self.mutex is a
+  threading.Lock, so whenever a sound was still cached when the timer
+  fired, the timer thread blocked forever inside cleanup(). From then on
+  no sound_play action goal and no robotsound message was processed:
+  execute_cb() waits for the mutex, and the robotsound subscription
+  shares the timer's callback group.
+  It reliably happens right after the first action goal. execute_cb()
+  holds the mutex while the sound plays, the timer clears the caches in
+  init_vars() and then waits for the mutex, execute_cb() caches its sound
+  meanwhile, and the timer finds it once it gets the lock. Observed with
+  the voicevox text-to-speech of jsk_3rdparty on Jazzy: the first goal
+  succeeded, every later one was accepted and never finished.
+  Making the lock reentrant removes the deadlock but not the wait: the
+  idle loop sleeps and polls for up to 10 s, and each later goal waited
+  for it (about 12.5 s per goal). So spin_once() no longer takes the
+  mutex at all; cleanup() takes it for the part that touches the caches.
+  With this, five goals in a row each finished in 1.4-2.0 s.
+  test/test_soundplay_node.py calls the node's methods with stand-in
+  sounds (no audio device needed) and checks that spin_once() returns
+  with a sound cached and that the mutex is free while the idle loop
+  waits. Both tests fail without this change and pass with it.
+* Contributors: Iori Yanokura, Shingo Kitagawa
+
 0.4.1 (2026-09-24)
 ------------------
 * Merge pull request `#287 <https://github.com/ros-drivers/audio_common/issues/287>`_ from tomkimsour/fix/make-sound-play-action-cancel

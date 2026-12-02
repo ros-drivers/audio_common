@@ -2,6 +2,13 @@
 Changelog for package audio_capture
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request `#292 <https://github.com/ros-drivers/audio_common/issues/292>`_ from knorth55/fix-build-ros2
+  fix ros2 build
+* fix ros2 build
+* Contributors: Shingo Kitagawa
+
 0.4.1 (2026-09-24)
 ------------------
 * Merge pull request `#281 <https://github.com/ros-drivers/audio_common/issues/281>`_ from wentasah/pkg-config
