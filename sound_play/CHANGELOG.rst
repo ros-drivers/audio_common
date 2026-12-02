@@ -2,8 +2,8 @@
 Changelog for package sound_play
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.4.2 (2026-12-01)
+------------------
 * Merge pull request `#291 <https://github.com/ros-drivers/audio_common/issues/291>`_ from iory/sound-play-preempt
   [sound_play] Preempt the playing goal instead of finishing it under an aborted handle
 * Merge pull request `#290 <https://github.com/ros-drivers/audio_common/issues/290>`_ from iory/fix-sound-play-idle-deadlock

@@ -2,8 +2,8 @@
 Changelog for package audio_play
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.4.2 (2026-12-01)
+------------------
 * Merge pull request `#292 <https://github.com/ros-drivers/audio_common/issues/292>`_ from knorth55/fix-build-ros2
   fix ros2 build
 * fix ros2 build
