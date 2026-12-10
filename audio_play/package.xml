@@ -3,40 +3,41 @@
   href="http://download.ros.org/schema/package_format3.xsd"
   schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-   <name>audio_play</name>
-   <version>0.4.2</version>
-   <description>
-      Outputs audio to a speaker from a source node.
-   </description>
-   <maintainer email="namniart@gmail.com">Austin Hendrix</maintainer>
-   <maintainer email="shingogo.5511@gmail.com">Shingo Kitagawa</maintainer>
-   <author>Nate Koenig</author>
-   <license>BSD</license>
-   <url type="website">http://ros.org/wiki/audio_play</url>
-   <url type="repository">https://github.com/ros-drivers/audio_common</url>
-   <url type="bugtracker">https://github.com/ros-drivers/audio_common/issues</url>
+  <name>audio_play</name>
+  <version>0.4.2</version>
+  <description>
+    Outputs audio to a speaker from a source node.
+  </description>
+  <maintainer email="namniart@gmail.com">Austin Hendrix</maintainer>
+  <maintainer email="shingogo.5511@gmail.com">Shingo Kitagawa</maintainer>
+  <author>Nate Koenig</author>
+  <license>BSD</license>
+  <url type="website">http://ros.org/wiki/audio_play</url>
+  <url type="repository">https://github.com/ros-drivers/audio_common</url>
+  <url type="bugtracker">https://github.com/ros-drivers/audio_common/issues</url>
 
-   <buildtool_depend>ament_cmake</buildtool_depend>
-   <buildtool_depend>pkg-config</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>pkg-config</buildtool_depend>
 
-   <build_depend>audio_common_msgs</build_depend>
-   <build_depend>boost</build_depend>
-   <build_depend>rclcpp</build_depend>
-   <build_depend>rclcpp_components</build_depend>
+  <build_depend>audio_common_msgs</build_depend>
+  <build_depend>boost</build_depend>
+  <build_depend>rclcpp</build_depend>
+  <build_depend>rclcpp_components</build_depend>
 
-   <build_depend>libgstreamer1.0-dev</build_depend>
-   <build_depend>libgstreamer-plugins-base1.0-dev</build_depend>
+  <build_depend>libgstreamer1.0-dev</build_depend>
+  <build_depend>libgstreamer-plugins-base1.0-dev</build_depend>
 
-   <exec_depend>audio_common_msgs</exec_depend>
-   <exec_depend>launch_xml</exec_depend>
-   <exec_depend>rclcpp</exec_depend>
-   <exec_depend>rclcpp_components</exec_depend>
+  <exec_depend>audio_common_msgs</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>launch_xml</exec_depend>
+  <exec_depend>rclcpp</exec_depend>
+  <exec_depend>rclcpp_components</exec_depend>
 
-   <exec_depend>gstreamer1.0</exec_depend>
-   <exec_depend>gstreamer1.0-alsa</exec_depend>
-   <exec_depend>gstreamer1.0-plugins-base</exec_depend>
-   <exec_depend>gstreamer1.0-plugins-ugly</exec_depend>
-   <exec_depend>gstreamer1.0-plugins-good</exec_depend>
+  <exec_depend>gstreamer1.0</exec_depend>
+  <exec_depend>gstreamer1.0-alsa</exec_depend>
+  <exec_depend>gstreamer1.0-plugins-base</exec_depend>
+  <exec_depend>gstreamer1.0-plugins-ugly</exec_depend>
+  <exec_depend>gstreamer1.0-plugins-good</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
